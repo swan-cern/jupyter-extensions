@@ -35,7 +35,7 @@ function registerGalleryListener(app: JupyterFrontEnd, galleryUrl: string) {
 
 const defaultConfigs = {
   help: "https://swan.docs.cern.ch/",
-  community: "https://cern.ch/swan-community",
+  mattermost: "https://mattermost.web.cern.ch/it-dep/channels/swan",
   support: "https://cern.service-now.com/service-portal/?id=functional_element&name=swan",
   gallery: "https://swan-gallery.web.cern.ch"
 }
@@ -43,7 +43,7 @@ const defaultConfigs = {
 namespace CommandIDs {
   export const about = 'swanhelp:about';
   export const help = 'swanhelp:help';
-  export const community = 'swanhelp:community';
+  export const mattermost = 'swanhelp:mattermost';
   export const support = 'swanhelp:support';
   export const gallery = 'swanhelp:gallery';
   export const galleryLauncher = 'swanhelp:gallery_launcher';
@@ -73,7 +73,7 @@ async function activate(
     CommandIDs.about,
     CommandIDs.help,
     CommandIDs.gallery,
-    CommandIDs.community,
+    CommandIDs.mattermost,
     CommandIDs.support,
   ].map(command => ({ command }));
   helpMenu.addGroup(swanGroup, -1); //Put first in the list
@@ -122,12 +122,12 @@ async function activate(
     }
   }
   
-  let communityUrl = config.get('community') as string;
-  if (communityUrl !== '') {
-    app.commands.addCommand(CommandIDs.community, {
-      label: 'Community',
+  let mattermostUrl = config.get('mattermost') as string;
+  if (mattermostUrl !== '') {
+    app.commands.addCommand(CommandIDs.mattermost, {
+      label: 'Mattermost',
       execute: () => {
-        window.open(communityUrl);
+        window.open(mattermostUrl);
       }
     });
   }
