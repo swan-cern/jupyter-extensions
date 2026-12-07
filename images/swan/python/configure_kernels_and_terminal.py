@@ -12,7 +12,7 @@ import shutil
 SWAN_ENV_FILE = os.environ["SWAN_ENV_FILE"]
 KERNEL_DIR = os.environ["KERNEL_DIR"]
 HOME = os.environ["HOME"]
-PYTHONEXECPATH = shutil.which(f"python3")
+PYTHONEXECPATH = shutil.which("python3")
 
 
 def modify_python_argv(kernel_json):
@@ -23,10 +23,7 @@ def modify_python_argv(kernel_json):
 
 def configure_kernels():
     """Writes kernel.json with env and argv from software stack"""
-    kernel_json_file_names = [
-        f"{KERNEL_DIR}/{kernel_name}/kernel.json"
-        for kernel_name in os.listdir(KERNEL_DIR)
-    ]
+    kernel_json_file_names = [f"{KERNEL_DIR}/{kernel_name}/kernel.json" for kernel_name in os.listdir(KERNEL_DIR)]
     for kernel_json_file in kernel_json_file_names:
         kernel_json = None
         with open(kernel_json_file, "r") as file:
@@ -44,7 +41,7 @@ def configure_terminal():
         for key, val in dict(os.environ).items():
             if key == "SUDO_COMMAND":
                 continue
-            if key == "TERM": # prevent TERM=unknown from being injected in the env
+            if key == "TERM":  # prevent TERM=unknown from being injected in the env
                 continue
             if key == "PYTHONPATH":
                 val = re.sub("/usr/local/lib/swan/(extensions/)?:", "", val)
@@ -58,7 +55,7 @@ def configure_terminal():
                 "alias grep='grep --color'\n",
                 # There's no JupyterLab setting for the terminal directory, so we
                 # set it here to always be HOME
-                f"cd {HOME}\n"
+                f"cd {HOME}\n",
             ]
         )
 
@@ -70,6 +67,6 @@ if __name__ == "__main__":
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
-    logging.info("Configuring kernelspecs and terminal profiles")
+    logging.info("Configuring kernelspecs and terminal profiles")  # noqa: LOG015
     configure_terminal()
     configure_kernels()

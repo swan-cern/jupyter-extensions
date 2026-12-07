@@ -24,4 +24,3 @@ proxies = {
 r = requests.get(url, proxies=proxies, verify=False)  # request without SSL verification
 r.raise_for_status()
 print(r.content)
-
