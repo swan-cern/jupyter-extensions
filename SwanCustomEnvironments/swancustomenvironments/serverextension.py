@@ -26,7 +26,8 @@ class SwanCustomEnvironmentsApiHandler(APIHandler):
 
     def __init__(self, application, request, **kwargs):
         super().__init__(application, request, **kwargs)
-        self.logger = logging.getLogger("SwanCustomEnvironments")
+        self.logger = logging.getLogger("tornado.swancustomenvironments")
+        self.logger.name = "SwanCustomEnvironments"
 
     @web.authenticated
     async def get(self):
