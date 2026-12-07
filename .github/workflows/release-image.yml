@@ -24,7 +24,7 @@ permissions: {}  # Deny all permissions by default at workflow level
 jobs:
   release-base:
     if: inputs.image == 'base'
-    uses: ./.github/workflows/_release-image.yml
+    uses: $/.github/workflows/_release-image.yml
     permissions:
       contents: write # Required by the nested workflow
     with:
@@ -40,7 +40,7 @@ jobs:
       !failure() && !cancelled() &&
       contains(fromJSON('["base", "swan"]'), inputs.image)
     needs: release-base
-    uses: ./.github/workflows/_release-image.yml
+    uses: $/.github/workflows/_release-image.yml
     permissions:
       contents: write # Required by the nested workflow
     with:
@@ -56,7 +56,7 @@ jobs:
       !failure() && !cancelled() &&
       contains(fromJSON('["base", "swan", "swan-cern"]'), inputs.image)
     needs: release-swan
-    uses: ./.github/workflows/_release-image.yml
+    uses: $/.github/workflows/_release-image.yml
     permissions:
       contents: write # Required by the nested workflow
     with:
@@ -72,7 +72,7 @@ jobs:
       !failure() && !cancelled() &&
       contains(fromJSON('["base", "swan", "swan-cern", "swan-accpy"]'), inputs.image)
     needs: release-swan-cern
-    uses: ./.github/workflows/_release-image.yml
+    uses: $/.github/workflows/_release-image.yml
     permissions:
       contents: write # Required by the nested workflow
     with:
@@ -87,7 +87,7 @@ jobs:
       !failure() && !cancelled() &&
       contains(fromJSON('["base", "swan", "swan-cern", "prefetcher"]'), inputs.image)
     needs: release-swan-cern
-    uses: ./.github/workflows/_release-image.yml
+    uses: $/.github/workflows/_release-image.yml
     permissions:
       contents: write # Required by the nested workflow
     with:
