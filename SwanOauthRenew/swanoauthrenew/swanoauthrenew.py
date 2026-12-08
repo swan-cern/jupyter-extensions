@@ -1,5 +1,6 @@
 import logging
 import os
+from tempfile import NamedTemporaryFile
 import threading
 import requests
 import time
@@ -62,9 +63,11 @@ class TokenRefresher(threading.Thread):
 
         for file, key, content in self.config.files:
             token = reduce(lambda x, y: x[y], key.split("/"), auth_state)
-            # Write the token in the corresponding file, by using the given content format
-            with open(file, "w") as f:
+            # Atomically write the token in the corresponding file, by using the given content format
+            with NamedTemporaryFile("w", delete=False) as f:
+                tmp_path = f.name
                 f.write(content.format(token=token))
+            os.replace(tmp_path, file)
 
             # renew one minute before expiration, but use the time of the token that will expire sooner
             token_decoded = jwt.decode(token, options={"verify_signature": False}, algorithms="RS256")
