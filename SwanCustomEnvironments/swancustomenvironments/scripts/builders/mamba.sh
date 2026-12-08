@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Create the environment, install packages and the same ipykernel that the Jupyter server uses
-mamba create -p ${ENV_PATH} --file ${REQ_PATH} ${IPYKERNEL} -y
+mamba create -p ${ENV_PATH} --file ${REQ_PATH} ${IPYKERNEL} pip -y
 if [ $? -ne 0 ]; then
     return 1
 fi
