@@ -110,6 +110,9 @@ export const Header = (props: {
             <MenuItem button onClick={onChangeConfiguration} dense>
               <ListItemText primary="Change Configuration" />
             </MenuItem>
+            <MenuItem button onClick={onChangeConfiguration} dense>
+              <ListItemText primary="End Session" />
+            </MenuItem>
           </Menu>
         </div>
       </div>

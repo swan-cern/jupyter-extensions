@@ -173,6 +173,9 @@ dir="ltr">
                               <li role="presentation">
                                   <a id="change-config" href="javascript:">Change configuration</a>
                               </li>
+                              <li role="presentation">
+                                  <a id="end-session" href="javascript:">End Session</a>
+                              </li>
                           </ul>
                       </div>
                       <button class="btn btn-default btn-xs" onclick="javascript: window.location = '{{base_url}}logout'" title="Log out">
@@ -243,7 +246,7 @@ dir="ltr">
         'base/js/dialog'
     ], function ($, dialog) {
 
-        $('#change-config').on('click', function () {
+        $('#change-config, #end-session').on('click', function () {
             dialog.modal({
                 draggable: false,
                 title: 'Change configuration',
