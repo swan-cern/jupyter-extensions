@@ -10,8 +10,8 @@ updates:
     cooldown:
       default-days: 7
     groups:
-       github-actions:
-          patterns: ["*"]
+      github-actions:
+        patterns: ["*"]
 
   - package-ecosystem: "pip"
     directory: "/"
@@ -23,8 +23,8 @@ updates:
     cooldown:
       default-days: 7
     groups:
-       python-dependencies:
-          patterns: ["*"]
+      python-dependencies:
+        patterns: ["*"]
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -36,5 +36,5 @@ updates:
     cooldown:
       default-days: 7
     groups:
-       npm-dependencies:
-          patterns: ["*"]
+      npm-dependencies:
+        patterns: ["*"]
