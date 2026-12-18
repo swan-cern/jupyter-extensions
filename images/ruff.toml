@@ -1,0 +1,6 @@
+extend = "../ruff.toml"
+
+# Provided by JupyterHub’s configuration environment
+builtins = [
+    "c",
+]
