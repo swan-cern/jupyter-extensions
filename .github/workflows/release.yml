@@ -47,6 +47,7 @@ jobs:
     permissions:
       id-token: write # Required to authenticate with gh CLI using OIDC
       contents: write # Required to push commits and tags, and create releases
+      actions: write # Required to start the update-packages workflow
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -120,12 +121,12 @@ jobs:
             --title "${{ steps.version.outputs.tag }}" \
             --notes-file /tmp/release_body.md
 
-      - name: Trigger package update in jupyter-images
+      - name: Trigger package update in images
         env:
-          GH_TOKEN: ${{ secrets.WORKFLOW_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh workflow run update-packages.yml \
-            --repo swan-cern/jupyter-images \
+            --repo ${GITHUB_REPOSITORY} \
             --ref master \
             -f package="${EXTENSION}" \
             -f version="${{ steps.version.outputs.version }}"
